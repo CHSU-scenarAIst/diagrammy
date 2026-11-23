@@ -1,21 +1,11 @@
-/* .pele { */
 .markdown-rendered .mermaid {
-  /* Фон */
-  --pele-bg: #ffffff;
+  --pele-bg: #ffffff; /* Фон */
   --pele-surface: #ffffff;
   --pele-surface-alt: #ffffff;
-
-  /* Линии и стрелки */
-  /* --pele-line: #000000; */
-
-  /* Текст */
-  /* --pele-fg: #000000; */
-
-  /* Акцент */
-  /* --pele-accent: #000000; */
-
-  /* Границы */
-  --pele-border: #000000;
+  /* --pele-line: #000000; */ /* Линии и стрелки */
+  /* --pele-fg: #000000; */ /* Текст */
+  /* --pele-accent: #000000; */ /* Акцент */
+  --pele-border: #000000; /* Границы */
 }
 
 /* Шрифт заголовков блоков */
@@ -24,15 +14,70 @@
 }
 
 /* Размер Актёра */
-.markdown-rendered .mermaid .pele-actor-actor {
+/* .markdown-rendered .mermaid .pele-actor-actor {
   transform: scale(1.2);
   transform-box: fill-box;
   transform-origin: center;
   stroke-width: 1.5px;
-}
+} */
 /* Шрифт Актёра  */
-.markdown-rendered .mermaid .pele-actor-actor .pele-label {
+/* .markdown-rendered .mermaid .pele-actor-actor .pele-label {
   font-size: 10px;
+} */
+
+/* Цвет заметок (Note over / Note left of / Note right of) */
+.markdown-rendered .mermaid .pele-note rect,
+.markdown-rendered .mermaid .pele-note polygon,
+.markdown-rendered .mermaid .pele-note path {
+  fill: #fff5ad;
+  stroke: #d4b106;
+}
+/* Цвет текста внутри заметки */
+.markdown-rendered .mermaid .pele-note .pele-label {
+  fill: #000000;
+}
+
+/* Общие настройки для всех типов рамок */
+.markdown-rendered .mermaid .pele-frame > rect:first-of-type {
+  stroke-width: 1.5px !important;
+}
+.markdown-rendered .mermaid .pele-frame .pele-frame-kind {
+  fill: #ffffff !important;
+  font-weight: bold;
+}
+.markdown-rendered .mermaid .pele-frame .pele-frame-label {
+  fill: #1f1f1f !important;
+  font-weight: 600;
+}
+
+/* Внешняя рамка блока break */
+.markdown-rendered .mermaid .pele-frame-break > rect:first-of-type {
+  stroke: #d14d41 !important; /* Красный цвет рамки */
+  fill: rgba(209, 77, 65, 0.05) !important; /* Еле заметный красный фон */
+}
+
+/* Плашка с надписью "break" в левом верхнем углу */
+.markdown-rendered .mermaid .pele-frame-break > rect:nth-of-type(2) {
+  fill: #d14d41 !important; /* Красный фон плашки */
+  stroke: #d14d41 !important;
+}
+
+/* Внешняя рамка loop */
+.markdown-rendered .mermaid .pele-frame-loop > rect:first-of-type {
+  stroke: #4385be !important; /* Цвет границы рамки (например, синий) */
+  stroke-dasharray: 4 2; /* Пунктир (удалите строку, если нужна сплошная) */
+  fill: rgba(
+    67,
+    133,
+    190,
+    0.04
+  ) !important; /* Лёгкая полупрозрачная заливка фона */
+}
+
+/* Плашка с надписью "loop" в левом верхнем углу */
+.markdown-rendered .mermaid .pele-frame-loop > rect:nth-of-type(2) {
+  fill: #4385be !important; /* Цвет фона плашки */
+  stroke: #4385be !important;
 }
 
 /* .pele {
