@@ -1,96 +1,100 @@
-.markdown-rendered .mermaid {
-  --pele-bg: #ffffff; /* Фон */
-  --pele-surface: #ffffff;
-  --pele-surface-alt: #ffffff;
-  /* --pele-line: #000000; */ /* Линии и стрелки */
-  /* --pele-fg: #000000; */ /* Текст */
-  /* --pele-accent: #000000; */ /* Акцент */
-  --pele-border: #000000; /* Границы */
+/* Шрифт у всего текста */
+/* .markdown-rendered .mermaid svg tspan, */
+/* .markdown-rendered .mermaid .pele-label, */
+/* .markdown-rendered .mermaid .pele-frame-kind, */
+/* .markdown-rendered .mermaid .pele-frame-label, */
+.markdown-rendered .mermaid svg text {
+  font-size: 15px;
 }
-
-/* Шрифт заголовков блоков */
+/* Заголовок блока */
 .markdown-rendered .mermaid .pele-label {
-  font-size: 14px;
+  font-size: 16px;
 }
 
-/* Размер Актёра */
-/* .markdown-rendered .mermaid .pele-actor-actor {
-  transform: scale(1.2);
-  transform-box: fill-box;
-  transform-origin: center;
-  stroke-width: 1.5px;
-} */
-/* Шрифт Актёра  */
+/* Плашки рамок ("loop" / "break"): */
+/* .markdown-rendered .mermaid .pele-frame .pele-frame-kind, */
+.markdown-rendered .mermaid .pele-frame .pele-frame-label {
+  font-size: 14px;
+  fill: #1f1f1f;
+  font-weight: 600;
+}
+
+/* Текст Актёра  */
 /* .markdown-rendered .mermaid .pele-actor-actor .pele-label {
-  font-size: 10px;
+  font-size: 14px;
 } */
 
-/* Цвет заметок (Note over / Note left of / Note right of) */
+/* Элемент "Note" */
 .markdown-rendered .mermaid .pele-note rect,
 .markdown-rendered .mermaid .pele-note polygon,
 .markdown-rendered .mermaid .pele-note path {
   fill: #fff5ad;
   stroke: #d4b106;
 }
-/* Цвет текста внутри заметки */
+/* Текст внутри "Note" */
 .markdown-rendered .mermaid .pele-note .pele-label {
   fill: #000000;
 }
 
 /* Общие настройки для всех типов рамок */
 .markdown-rendered .mermaid .pele-frame > rect:first-of-type {
-  stroke-width: 1.5px !important;
+  stroke-width: 1.5px;
 }
 .markdown-rendered .mermaid .pele-frame .pele-frame-kind {
-  fill: #ffffff !important;
+  fill: #ffffff;
   font-weight: bold;
 }
-.markdown-rendered .mermaid .pele-frame .pele-frame-label {
-  fill: #1f1f1f !important;
-  font-weight: 600;
-}
 
-/* Внешняя рамка блока break */
+/* Внешняя рамка блока "break" */
 .markdown-rendered .mermaid .pele-frame-break > rect:first-of-type {
-  stroke: #d14d41 !important; /* Красный цвет рамки */
-  fill: rgba(209, 77, 65, 0.05) !important; /* Еле заметный красный фон */
+  stroke: #d14d41;
+  fill: rgba(209, 77, 65, 0.05);
 }
-
 /* Плашка с надписью "break" в левом верхнем углу */
 .markdown-rendered .mermaid .pele-frame-break > rect:nth-of-type(2) {
-  fill: #d14d41 !important; /* Красный фон плашки */
-  stroke: #d14d41 !important;
+  fill: #d14d41;
+  stroke: #d14d41;
 }
 
-/* Внешняя рамка loop */
+/* Внешняя рамка "loop" */
 .markdown-rendered .mermaid .pele-frame-loop > rect:first-of-type {
-  stroke: #4385be !important; /* Цвет границы рамки (например, синий) */
-  stroke-dasharray: 4 2; /* Пунктир (удалите строку, если нужна сплошная) */
-  fill: rgba(
-    67,
-    133,
-    190,
-    0.04
-  ) !important; /* Лёгкая полупрозрачная заливка фона */
+  stroke: #4385be;
+  stroke-dasharray: 4 2;
+  fill: rgba(67, 133, 190, 0.04);
 }
-
 /* Плашка с надписью "loop" в левом верхнем углу */
 .markdown-rendered .mermaid .pele-frame-loop > rect:nth-of-type(2) {
-  fill: #4385be !important; /* Цвет фона плашки */
-  stroke: #4385be !important;
+  fill: #4385be;
+  stroke: #4385be;
+}
+
+/* Актёр */
+/* .markdown-rendered .mermaid .pele-actor-actor {
+  transform: scale(1.2);
+  transform-box: fill-box;
+  transform-origin: center;
+  stroke-width: 1.5px;
+} */
+
+.pele {
+  /* Фон */
+  --pele-bg: #ffffff;
+  --pele-surface: #ffffff;
+  --pele-surface-alt: #ffffff;
+  /* Линии и стрелки */
+  /* --pele-line: #000000; */
+  /* Текст */
+  /* --pele-fg: #000000; */
+  /* Акцент */
+  /* --pele-accent: #000000; */
+  /* Границы */
+  --pele-border: #000000;
 }
 
 /* .pele {
-  --pele-bg: #1c1b1a;
-  --pele-fg: #cecdc3;
   --pele-fg-on-light: #1f1f1f;
   --pele-fg-on-dark: #ffffff;
   --pele-muted: #878580;
-  --pele-line: #cecdc3;
-  --pele-surface: #282726;
-  --pele-surface-alt: #343331;
-  --pele-border: #403e3c;
-  --pele-accent: #4385be;
   --pele-critical: #d14d41;
   --pele-error: #e45756;
   --pele-font: -apple-system, BlinkMacSystemFont, "Inter Variable", Inter, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -107,4 +111,9 @@
   --pele-series-6: #4385be;
   --pele-series-7: #8b7ec8;
   --pele-series-8: #ce5d97;
+} */
+
+/* Увеличит и шрифт, и блоки пропорционально на 15% */
+/* .markdown-rendered .mermaid svg {
+  zoom: 1.15;
 } */
